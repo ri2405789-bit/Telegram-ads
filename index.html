@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Ad Viewer - ইনকাম করুন</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', 'Helvetica', sans-serif;
+        }
+
+        :root {
+            --primary: #0088cc;
+            --secondary: #27ae60;
+            --accent: #e74c3c;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #7f8c8d;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --radius: 10px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* হেডার স্টাইল */
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            font-size: 2em;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            color: var(--dark);
+            font-size: 1.8em;
+        }
+
+        .user-stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+        }
+
+        .stat-badge i {
+            margin-right: 5px;
+        }
+
+        /* মেইন কন্টেন্ট */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* অথেন্টিকেশন সেকশন */
+        .auth-section {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .auth-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .auth-tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #006ba3;
+        }
+
+        .btn-success {
+            background: var(--secondary);
+        }
+
+        .btn-success:hover {
+            background: #219653;
+        }
+
+        /* এড ভিউয়ার সেকশন */
+        .ad-section {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .ad-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .ad-counter {
+            background: var(--light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .ad-container {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: var(--radius);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #ddd;
+        }
+
+        .ad-placeholder {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .ad-placeholder i {
+            font-size: 4em;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .earn-info {
+            text-align: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: var(--radius);
+        }
+
+        /* রেফার সেকশন */
+        .referral-section {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .referral-code {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .referral-code span {
+            font-family: monospace;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* ড্যাশবোর্ড সাইডবার */
+        .dashboard-sidebar {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .user-info {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2em;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .balance-amount {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .withdraw-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8em;
+            color: var(--gray);
+        }
+
+        /* ফুটার */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 30px;
+        }
+
+        /* নোটিফিকেশন */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+            box-shadow: var(--shadow);
+            max-width: 300px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* লোডিং স্পিনার */
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* প্রোগ্রেস বার */
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--secondary);
+            border-radius: 5px;
+            transition: width 0.3s;
+        }
+
+        /* টেলিগ্রাম ইউজার কাউন্ট */
+        .telegram-users {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            box-shadow: var(--shadow);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-telegram"></i>
+                <h1>Telegram Ad Viewer</h1>
+            </div>
+            <div class="user-stats">
+                <div class="stat-badge">
+                    <i class="fas fa-users"></i>
+                    <span id="totalUsers">0</span> Users
+                </div>
+                <div class="stat-badge">
+                    <i class="fas fa-ad"></i>
+                    <span id="adsViewed">0</span> Ads Today
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="content-left">
+                <!-- অথেন্টিকেশন সেকশন -->
+                <div class="auth-section" id="authSection">
+                    <div class="auth-tabs">
+                        <div class="auth-tab active" onclick="showAuthForm('login')">লগইন</div>
+                        <div class="auth-tab" onclick="showAuthForm('signup')">সাইন আপ</div>
+                    </div>
+                    
+                    <div class="auth-form active" id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">ইমেইল</label>
+                            <input type="email" id="loginEmail" placeholder="আপনার ইমেইল দিন">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">পাসওয়ার্ড</label>
+                            <input type="password" id="loginPassword" placeholder="আপনার পাসওয়ার্ড দিন">
+                        </div>
+                        <button class="btn" onclick="login()">লগইন করুন</button>
+                    </div>
+                    
+                    <div class="auth-form" id="signupForm">
+                        <div class="form-group">
+                            <label for="signupEmail">ইমেইল</label>
+                            <input type="email" id="signupEmail" placeholder="আপনার ইমেইল দিন">
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">পাসওয়ার্ড</label>
+                            <input type="password" id="signupPassword" placeholder="পাসওয়ার্ড তৈরি করুন">
+                        </div>
+                        <div class="form-group">
+                            <label for="referralCode">রেফারাল কোড (ঐচ্ছিক)</label>
+                            <input type="text" id="referralCode" placeholder="রেফারাল কোড দিন">
+                        </div>
+                        <button class="btn btn-success" onclick="signup()">একাউন্ট তৈরি করুন</button>
+                    </div>
+                </div>
+
+                <!-- এড ভিউয়ার সেকশন -->
+                <div class="ad-section" id="adSection" style="display: none;">
+                    <div class="ad-header">
+                        <h2>বিজ্ঞাপন দেখে আয় করুন</h2>
+                        <div class="ad-counter">
+                            আজ দেখা হয়েছে: <span id="todayAds">0</span>/100
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress" id="adProgress" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="earn-info">
+                        <h3>প্রতি এড দেখায় আয়: $0.001</h3>
+                        <p>আজকের মোট আয়: $<span id="todayEarnings">0.000</span></p>
+                    </div>
+                    
+                    <div class="ad-container">
+                        <div class="ad-placeholder">
+                            <i class="fas fa-ad"></i>
+                            <h3>বিজ্ঞাপন লোড হচ্ছে...</h3>
+                            <p>নিচের বাটনে ক্লিক করে বিজ্ঞাপন দেখুন</p>
+                        </div>
+                        <button class="btn" id="viewAdBtn" onclick="viewAd()">বিজ্ঞাপন দেখুন</button>
+                    </div>
+                    
+                    <div id="adDisplay">
+                        <!-- টেলিগ্রাম এড এখানে লোড হবে -->
+                    </div>
+                </div>
+
+                <!-- রেফার সেকশন -->
+                <div class="referral-section" id="referralSection" style="display: none;">
+                    <h2>বন্ধুকে রেফার করুন 40% কমিশন পান</h2>
+                    <p>আপনার রেফারাল লিংক শেয়ার করুন এবং আপনার বন্ধুদের আয়ের 40% কমিশন পান</p>
+                    
+                    <div class="referral-code">
+                        <span id="userReferralCode">লোড হচ্ছে...</span>
+                        <button class="copy-btn" onclick="copyReferralCode()">
+                            <i class="fas fa-copy"></i> কপি
+                        </button>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="referralCount">0</div>
+                            <div class="stat-label">রেফার্ড ইউজার</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">$<span id="referralEarnings">0.00</span></div>
+                            <div class="stat-label">রেফারেল আয়</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-sidebar" id="dashboardSidebar" style="display: none;">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 id="userEmail">user@example.com</h3>
+                    <p id="memberSince">সদস্য since: আজ</p>
+                </div>
+                
+                <div class="balance-card">
+                    <h3>মোট ব্যালেন্স</h3>
+                    <div class="balance-amount">$<span id="totalBalance">0.00</span></div>
+                    <p>উইথড্র করার জন্য ন্যূনতম $10 প্রয়োজন</p>
+                    <button class="withdraw-btn" id="withdrawBtn" onclick="withdraw()" disabled>উইথড্র করুন</button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalAdsViewed">0</div>
+                        <div class="stat-label">মোট এড দেখা</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalEarned">0</div>
+                        <div class="stat-label">মোট আয় ($)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="withdrawable">0</div>
+                        <div class="stat-label">উইথড্র করতে পারবেন</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="withdrawn">0</div>
+                        <div class="stat-label">উইথড্র করা হয়েছে</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- টেলিগ্রাম ইউজার কাউন্ট -->
+    <div class="telegram-users">
+        <i class="fas fa-users"></i> <span id="liveUserCount">0</span> Users Online
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Telegram Ad Viewer. All rights reserved.</p>
+    </footer>
+
+    <!-- টেলিগ্রাম এড স্ক্রিপ্ট -->
+    <script src='//libtl.com/sdk.js' data-zone='9832429' data-sdk='show_9832429'></script>
+
+    <script>
+        // ইউজার ডেটা ম্যানেজমেন্ট
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('adViewerUsers')) || [];
+        let totalUsers = parseInt(localStorage.getItem('totalUsers')) || 0;
+
+        // DOM কন্টেন্ট লোড হওয়ার পর
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserCount();
+            checkLoginStatus();
+            
+            // টেলিগ্রাম WebApp সেটআপ
+            if (window.Telegram && window.Telegram.WebApp) {
+                const tg = window.Telegram.WebApp;
+                tg.expand();
+                tg.ready();
+                
+                // টেলিগ্রাম ইউজার ডেটা ব্যবহার
+                const tgUser = tg.initDataUnsafe.user;
+                if (tgUser) {
+                    document.getElementById('signupEmail').value = `${tgUser.id}@telegram.com`;
+                    showNotification(`Telegram থেকে স্বাগতম, ${tgUser.first_name || 'User'}!`);
+                }
+            }
+        });
+
+        // ইউজার কাউন্ট আপডেট
+        function updateUserCount() {
+            document.getElementById('totalUsers').textContent = totalUsers;
+            document.getElementById('liveUserCount').textContent = Math.floor(totalUsers * 0.1) + Math.floor(Math.random() * 5);
+        }
+
+        // লগইন ফর্ম দেখান
+        function showAuthForm(formType) {
+            document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+            
+            if (formType === 'login') {
+                document.querySelector('.auth-tab:nth-child(1)').classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.querySelector('.auth-tab:nth-child(2)').classList.add('active');
+                document.getElementById('signupForm').classList.add('active');
+            }
+        }
+
+        // সাইন আপ ফাংশন
+        function signup() {
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const referralCode = document.getElementById('referralCode').value;
+            
+            if (!email || !password) {
+                showNotification('দয়া করে ইমেইল এবং পাসওয়ার্ড দিন');
+                return;
+            }
+            
+            // ইমেইল চেক
+            if (users.find(user => user.email === email)) {
+                showNotification('এই ইমেইল দিয়ে ইতিমধ্যে একাউন্ট তৈরি হয়েছে');
+                return;
+            }
+            
+            // রেফারাল ভেরিফিকেশন
+            let referrer = null;
+            if (referralCode) {
+                referrer = users.find(user => user.referralCode === referralCode);
+                if (!referrer) {
+                    showNotification('অবৈধ রেফারাল কোড');
+                    return;
+                }
+            }
+            
+            // নতুন ইউজার তৈরি
+            const newUser = {
+                id: Date.now().toString(),
+                email: email,
+                password: password,
+                referralCode: generateReferralCode(),
+                balance: 0,
+                todayEarnings: 0,
+                todayAds: 0,
+                totalEarnings: 0,
+                totalAds: 0,
+                withdrawn: 0,
+                referrals: [],
+                referralEarnings: 0,
+                joinDate: new Date().toISOString(),
+                referrer: referrer ? referrer.id : null
+            };
+            
+            users.push(newUser);
+            totalUsers++;
+            
+            // রেফারার কে কমিশন দিন
+            if (referrer) {
+                referrer.referrals.push(newUser.id);
+                // রেফারার কে বোনাস দিন
+                referrer.balance += 0.5;
+                referrer.referralEarnings += 0.5;
+                
+                // রেফারার ডেটা আপডেট
+                const referrerIndex = users.findIndex(u => u.id === referrer.id);
+                if (referrerIndex !== -1) {
+                    users[referrerIndex] = referrer;
+                }
+                
+                showNotification('রেফারাল বোনাস $0.5 ক্রেডিট করা হয়েছে!');
+            }
+            
+            localStorage.setItem('adViewerUsers', JSON.stringify(users));
+            localStorage.setItem('totalUsers', totalUsers);
+            
+            showNotification('একাউন্ট সফলভাবে তৈরি হয়েছে!');
+            loginUser(newUser);
+        }
+
+        // লগইন ফাংশন
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                loginUser(user);
+                showNotification('সফলভাবে লগইন হয়েছে!');
+            } else {
+                showNotification('ভুল ইমেইল বা পাসওয়ার্ড');
+            }
+        }
+
+        // ইউজার লগইন
+        function loginUser(user) {
+            currentUser = user;
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('adSection').style.display = 'block';
+            document.getElementById('referralSection').style.display = 'block';
+            document.getElementById('dashboardSidebar').style.display = 'block';
+            
+            updateDashboard();
+            updateAdProgress();
+        }
+
+        // লগইন স্ট্যাটাস চেক
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                const userData = users.find(u => u.id === user.id);
+                if (userData) {
+                    loginUser(userData);
+                }
+            }
+        }
+
+        // ড্যাশবোর্ড আপডেট
+        function updateDashboard() {
+            if (!currentUser) return;
+            
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('totalBalance').textContent = currentUser.balance.toFixed(3);
+            document.getElementById('todayEarnings').textContent = currentUser.todayEarnings.toFixed(3);
+            document.getElementById('todayAds').textContent = currentUser.todayAds;
+            document.getElementById('totalAdsViewed').textContent = currentUser.totalAds;
+            document.getElementById('totalEarned').textContent = currentUser.totalEarnings.toFixed(2);
+            document.getElementById('withdrawable').textContent = (currentUser.balance >= 10 ? 'হ্যাঁ' : 'না');
+            document.getElementById('withdrawn').textContent = currentUser.withdrawn.toFixed(2);
+            document.getElementById('userReferralCode').textContent = currentUser.referralCode;
+            document.getElementById('referralCount').textContent = currentUser.referrals.length;
+            document.getElementById('referralEarnings').textContent = currentUser.referralEarnings.toFixed(2);
+            
+            // মেম্বার সিন্স
+            const joinDate = new Date(currentUser.joinDate);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('memberSince').textContent = `সদস্য since: ${joinDate.toLocaleDateString('bn-BD', options)}`;
+            
+            // উইথড্র বাটন
+            const withdrawBtn = document.getElementById('withdrawBtn');
+            if (currentUser.balance >= 10) {
+                withdrawBtn.disabled = false;
+                withdrawBtn.textContent = `উইথড্র করুন $${currentUser.balance.toFixed(2)}`;
+            } else {
+                withdrawBtn.disabled = true;
+                withdrawBtn.textContent = `ন্যূনতম $10 প্রয়োজন`;
+            }
+            
+            // লোকাল স্টোরেজে সেভ
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('adViewerUsers', JSON.stringify(users));
+        }
+
+        // এড প্রোগ্রেস আপডেট
+        function updateAdProgress() {
+            const progress = (currentUser.todayAds / 100) * 100;
+            document.getElementById('adProgress').style.width = `${progress}%`;
+        }
+
+        // এড দেখুন
+        function viewAd() {
+            if (!currentUser) return;
+            
+            // দৈনিক লিমিট চেক
+            if (currentUser.todayAds >= 100) {
+                showNotification('আজকের 100টি এড দেখেছেন। আগামীকাল আবার চেষ্টা করুন।');
+                return;
+            }
+            
+            // এড দেখানোর সিমুলেশন
+            document.getElementById('viewAdBtn').disabled = true;
+            document.getElementById('viewAdBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> বিজ্ঞাপন লোড হচ্ছে...';
+            
+            // র‍্যান্ডম ডিলে (2-5 সেকেন্ড)
+            const delay = 2000 + Math.random() * 3000;
+            
+            setTimeout(() => {
+                // আয় যোগ করুন
+                const earnings = 0.001;
+                currentUser.balance += earnings;
+                currentUser.todayEarnings += earnings;
+                currentUser.todayAds++;
+                currentUser.totalEarnings += earnings;
+                currentUser.totalAds++;
+                
+                // রেফারার কে কমিশন দিন (40%)
+                if (currentUser.referrer) {
+                    const referrer = users.find(u => u.id === currentUser.referrer);
+                    if (referrer) {
+                        const referralCommission = earnings * 0.4;
+                        referrer.balance += referralCommission;
+                        referrer.referralEarnings += referralCommission;
+                        
+                        // রেফারার ডেটা আপডেট
+                        const referrerIndex = users.findIndex(u => u.id === referrer.id);
+                        if (referrerIndex !== -1) {
+                            users[referrerIndex] = referrer;
+                        }
+                    }
+                }
+                
+                // ডেটা আপডেট
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex] = currentUser;
+                }
+                
+                localStorage.setItem('adViewerUsers', JSON.stringify(users));
+                
+                // UI আপডেট
+                updateDashboard();
+                updateAdProgress();
+                
+                document.getElementById('viewAdBtn').disabled = false;
+                document.getElementById('viewAdBtn').textContent = 'পরবর্তী বিজ্ঞাপন দেখুন';
+                
+                showNotification(`+$${earnings.toFixed(3)} আয় হয়েছে! মোট ব্যালেন্স: $${currentUser.balance.toFixed(3)}`);
+                
+                // টেলিগ্রাম এড ট্রিগার
+                triggerTelegramAd();
+                
+            }, delay);
+        }
+
+        // টেলিগ্রাম এড ট্রিগার
+        function triggerTelegramAd() {
+            // টেলিগ্রাম এড স্ক্রিপ্ট এক্সিকিউট
+            if (window.show_9832429) {
+                try {
+                    window.show_9832429();
+                } catch (e) {
+                    console.log('Telegram ad loaded');
+                }
+            }
+        }
+
+        // উইথড্র ফাংশন
+        function withdraw() {
+            if (!currentUser || currentUser.balance < 10) {
+                showNotification('উইথড্র করার জন্য ন্যূনতম $10 প্রয়োজন');
+                return;
+            }
+            
+            const withdrawAmount = currentUser.balance;
+            currentUser.withdrawn += withdrawAmount;
+            currentUser.balance = 0;
+            
+            // ডেটা আপডেট
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+            }
+            
+            localStorage.setItem('adViewerUsers', JSON.stringify(users));
+            updateDashboard();
+            
+            showNotification(`সফলভাবে $${withdrawAmount.toFixed(2)} উইথড্র করা হয়েছে!`);
+        }
+
+        // রেফারাল কোড কপি
+        function copyReferralCode() {
+            const referralCode = document.getElementById('userReferralCode').textContent;
+            navigator.clipboard.writeText(referralCode)
+                .then(() => showNotification('রেফারাল কোড কপি হয়েছে!'))
+                .catch(() => showNotification('কোড কপি করতে সমস্যা হয়েছে'));
+        }
+
+        // রেফারাল কোড জেনারেট
+        function generateReferralCode() {
+            return 'REF' + Math.random().toString(36).substr(2, 6).toUpperCase();
+        }
+
+        // নোটিফিকেশন শো
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+
+        // টেলিগ্রাম ইউজার কাউন্ট আপডেট (প্রতি 30 সেকেন্ডে)
+        setInterval(() => {
+            document.getElementById('liveUserCount').textContent = 
+                Math.floor(totalUsers * 0.1) + Math.floor(Math.random() * 5);
+        }, 30000);
+    </script>
+</body>
+</html>
